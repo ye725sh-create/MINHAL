@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مِنهال | بوابتك إلى المعرفة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#0b1735;--blue:#2563eb;--sky:#eaf2ff;--ink:#17233d;--muted:#64748b;--line:#e5eaf2;--bg:#f5f7fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+header{background:linear-gradient(120deg,#0b1735,#173b7a);color:white;padding:18px max(5vw,22px);position:sticky;top:0;z-index:10;box-shadow:0 8px 24px #07142d22}
+.top{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:25px;font-weight:900;letter-spacing:.2px}.brand small{display:block;font-size:11px;font-weight:500;color:#c7d8ff}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav button{background:transparent;color:#eaf1ff;padding:9px 13px;border-radius:10px}nav button:hover,nav button.active{background:#ffffff20}
+main{max-width:1180px;margin:28px auto;padding:0 20px}.hero{background:linear-gradient(120deg,#10234c,#2563eb);color:#fff;border-radius:24px;padding:38px;display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(28px,4vw,42px);margin:0 0 10px}.hero p{color:#dbeafe;margin:0 0 22px;line-height:1.9}.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 12px 20px #00123c55)}
+.btn{background:var(--blue);color:white;padding:11px 18px;border-radius:12px;font-weight:700}.btn.light{background:white;color:#1744a0}.btn.ghost{background:var(--sky);color:#1744a0}.btn.small{padding:7px 12px;font-size:13px}
+.searchbar{display:flex;gap:10px;margin:22px 0}.searchbar input{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;padding:13px 16px;background:white;outline:none}.searchbar input:focus{border-color:#7aa6ff;box-shadow:0 0 0 3px #2563eb16}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 14px}.section-head h2{font-size:22px;margin:0}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #0b173508}.card h3{margin:7px 0;font-size:17px}.card p{color:var(--muted);font-size:13px;line-height:1.8;margin:4px 0 13px}.grade{font-size:26px}.pill{display:inline-block;background:var(--sky);color:#1d4ed8;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.toolbar select{background:white;border:1px solid var(--line);padding:10px 13px;border-radius:11px;color:var(--ink)}
+.page{display:none}.page.show{display:block}.subject-card{display:flex;flex-direction:column}.subject-card .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.detail{background:white;border:1px solid var(--line);border-radius:20px;padding:24px}.detail h2{margin-top:0}.resource{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 0;border-bottom:1px solid var(--line)}.resource:last-child{border:0}
+.quiz-q{padding:16px;background:#f8faff;border:1px solid var(--line);border-radius:14px;margin:12px 0}.choice{display:block;margin:9px 0}.choice input{margin-left:8px}.result{font-weight:800;margin-top:14px}
+footer{text-align:center;padding:28px;color:#8290a7;font-size:12px}
+.notearea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.empty{background:white;border:1px dashed #cbd5e1;border-radius:16px;padding:25px;text-align:center;color:var(--muted)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:26px}.hero-art{display:none}.grid{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}header{position:static}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.searchbar{flex-direction:column}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">مِنهال <small>بوابتك إلى المعرفة</small></div>
+<nav><button class="active" data-page="home">الرئيسية</button><button data-page="library">المناهج والمواد</button><button data-page="saved">المحفوظات</button><button data-page="about">عن الموقع</button></nav></div></header>
+<main>
+<section id="home" class="page show">
+<div class="hero"><div><span class="pill">التعليم بين يديك</span><h1>تعلّم بوضوح، وتقدّم بثقة.</h1><p>بوابة تعليمية تجمع صفوف المرحلة المتوسطة والمواد الدراسية وأدوات المراجعة في مكان واحد.</p><button class="btn light" onclick="go('library')">استكشف المواد</button></div><div class="hero-art">📚</div></div>
+<div class="searchbar"><input id="globalSearch" placeholder="ابحث عن صف أو مادة أو درس..." oninput="searchAll(this.value)"><button class="btn" onclick="go('library')">بحث</button></div>
+<div class="section-head"><h2>اختر صفك الدراسي</h2><span class="muted">المرحلة المتوسطة</span></div>
+<div class="grid" id="gradeCards"></div>
+<div class="section-head"><h2>خدمات مِنهال</h2></div>
+<div class="grid">
+<div class="card"><div class="grade">📘</div><h3>المناهج والمواد</h3><p>انتقل إلى صفك وفصلك الدراسي ثم اختر المادة.</p><button class="btn ghost small" onclick="go('library')">فتح المكتبة</button></div>
+<div class="card"><div class="grade">📝</div><h3>تدريب واختبارات</h3><p>تدرّب على أسئلة قصيرة واحصل على نتيجة فورية.</p><button class="btn ghost small" onclick="startQuiz()">ابدأ التدريب</button></div>
+<div class="card"><div class="grade">⭐</div><h3>المحفوظات</h3><p>احفظ المواد التي تريد الرجوع إليها بسرعة.</p><button class="btn ghost small" onclick="go('saved')">عرض المحفوظات</button></div>
+</div></section>
+<section id="library" class="page"><div class="section-head"><h2>المناهج والمواد الدراسية</h2><span class="muted">اختر الصف والفصل</span></div>
+<div class="toolbar"><select id="gradeFilter" onchange="renderSubjects()"><option value="all">جميع الصفوف</option><option value="الأول المتوسط">الأول المتوسط</option><option value="الثاني المتوسط">الثاني المتوسط</option><option value="الثالث المتوسط">الثالث المتوسط</option></select>
+<select id="termFilter" onchange="renderSubjects()"><option value="الفصل الدراسي الأول">الفصل الدراسي الأول</option><option value="الفصل الدراسي الثاني">الفصل الدراسي الثاني</option></select>
+<input id="subjectSearch" placeholder="ابحث عن مادة..." oninput="renderSubjects()" style="flex:1;min-width:170px;border:1px solid var(--line);border-radius:11px;padding:10px 13px"></div>
+<div id="subjectGrid" class="grid"></div></section>
+<section id="detail" class="page"><div id="detailContent"></div></section>
+<section id="saved" class="page"><div class="section-head"><h2>المحفوظات</h2><span class="muted">تُحفظ على هذا الجهاز</span></div><div id="savedList" class="grid"></div></section>
+<section id="quiz" class="page"><div class="detail"><h2>تدريب مِنهال السريع</h2><p class="muted">أسئلة عامة للتجربة وليست اختباراً رسمياً أو بديلاً عن أسئلة الكتاب.</p><div id="quizBody"></div></div></section>
+<section id="about" class="page"><div class="detail"><h2>عن مِنهال</h2><p>مِنهال موقع تعليمي تجريبي يساعد طلاب المرحلة المتوسطة على الوصول المنظم إلى المواد وأدوات المراجعة.</p><h3>تنبيه مهم</h3><p>المواد والروابط والاختبارات التجريبية في هذه النسخة ليست اعتماداً رسمياً من وزارة التعليم. لم تُرفق كتب PDF داخل الموقع؛ استخدم الروابط الرسمية المعتمدة من الوزارة أو منصة مدرستي للحصول على النسخ المحدثة.</p><p class="muted">الإصدار التجريبي 3.0</p></div></section>
+<footer>مِنهال MINHAL — بوابتك إلى المعرفة</footer>
+</main>
+<script>
+const subjects=['الدراسات الإسلامية','اللغة العربية','الرياضيات','العلوم','الدراسات الاجتماعية','اللغة الإنجليزية','المهارات الرقمية','التربية الفنية','التربية البدنية والدفاع عن النفس','التفكير الناقد'];
+const grades=['الأول المتوسط','الثاني المتوسط','الثالث المتوسط'];
+const saved=JSON.parse(localStorage.getItem('minhal_saved')||'[]');
+let current={grade:'الأول المتوسط',term:'الفصل الدراسي الأول',subject:'الرياضيات'};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='saved')renderSaved();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function renderGrades(){document.getElementById('gradeCards').innerHTML=grades.map((g,i)=>`<div class="card"><div class="grade">${['🎒','📗','🎓'][i]}</div><h3>${g}</h3><p>المواد الدراسية والفصلان الدراسيان.</p><button class="btn ghost small" onclick="openGrade('${g}')">عرض المواد</button></div>`).join('')}
+function openGrade(g){document.getElementById('gradeFilter').value=g;go('library');renderSubjects()}
+function renderSubjects(){let g=document.getElementById('gradeFilter').value,t=document.getElementById('termFilter').value,q=(document.getElementById('subjectSearch').value||'').trim();let list=subjects.filter(s=>s.includes(q));document.getElementById('subjectGrid').innerHTML=list.map((s,i)=>`<div class="card subject-card"><span class="pill">${g==='all'?'المرحلة المتوسطة':g}</span><h3>${['📖','✍️','➗','🔬','🌍','🔤','💻','🎨','⚽','🧠'][subjects.indexOf(s)]} ${s}</h3><p>${t} — اختر لعرض صفحة المادة والموارد.</p><div class="actions"><button class="btn small" onclick="openSubject('${g==='all'?'الأول المتوسط':g}','${t}','${s}')">فتح المادة</button><button class="btn ghost small" onclick="toggleSave('${s}')">${saved.includes(s)?'★ محفوظ':'☆ حفظ'}</button></div></div>`).join('')||'<div class="empty">لا توجد نتائج مطابقة.</div>'}
+function openSubject(g,t,s){current={grade:g,term:t,subject:s};document.getElementById('detailContent').innerHTML=`<button class="btn ghost small" onclick="go('library')">← العودة للمواد</button><div class="section-head"><h2>${s}</h2><span class="pill">${g} · ${t}</span></div><div class="detail"><h3>موارد المادة</h3><div class="resource"><div><b>الكتب الدراسية الرقمية – عين</b><p class="muted">اختر المرحلة المتوسطة ثم الصف والفصل والمادة للوصول إلى الكتاب الرقمي المتاح.</p></div><a class="btn small" href="https://ien.edu.sa/" target="_blank" rel="noopener">فتح مكتبة عين</a></div><div class="resource"><div><b>خدمة مقرراتي الرسمية</b><p class="muted">خدمة وزارة التعليم للحصول على نسخة رقمية من المقررات. تتطلب حساباً فعالاً في منصة مدرستي.</p></div><a class="btn small" href="https://www.moe.gov.sa/ar/services/unified-services-guide/courses" target="_blank" rel="noopener">تفاصيل الخدمة</a></div><div class="resource"><div><b>منصة مدرستي</b><p class="muted">افتح مقرراتك الدراسية من حسابك المدرسي.</p></div><a class="btn small" href="https://schools.madrasati.sa/" target="_blank" rel="noopener">فتح مدرستي</a></div><div class="resource"><div><b>ملاحظاتي في المادة</b><p class="muted">اكتب ملخصاً أو تذكيراً وسيُحفظ على جهازك.</p></div></div><textarea class="notearea" id="note" placeholder="اكتب ملاحظاتك هنا...">${localStorage.getItem(noteKey())||''}</textarea><div style="margin-top:10px"><button class="btn" onclick="saveNote()">حفظ الملاحظات</button> <button class="btn ghost" onclick="startQuiz()">تدريب سريع</button></div><p class="muted" style="margin-top:16px">ملاحظة: توجّهك هذه الأزرار إلى المصادر الرسمية. لم نضع روابط PDF مباشرة غير متحقق منها أو نسخاً غير رسمية؛ فتح ملفات الكتب داخل مِنهال يتطلب توفر روابط ملفات رسمية مباشرة ومسموح استخدامها.</p></div>`;go('detail')}
+function noteKey(){return 'minhal_note_'+current.grade+'_'+current.term+'_'+current.subject}
+function saveNote(){localStorage.setItem(noteKey(),document.getElementById('note').value);alert('تم حفظ ملاحظاتك على هذا الجهاز.')}
+function toggleSave(s){let i=saved.indexOf(s);if(i>=0)saved.splice(i,1);else saved.push(s);localStorage.setItem('minhal_saved',JSON.stringify(saved));renderSubjects()}
+function renderSaved(){document.getElementById('savedList').innerHTML=saved.map(s=>`<div class="card"><h3>⭐ ${s}</h3><p>مادة محفوظة للرجوع إليها.</p><button class="btn small" onclick="openSubject('الأول المتوسط','الفصل الدراسي الأول','${s}')">فتح</button> <button class="btn ghost small" onclick="toggleSave('${s}');renderSaved()">إزالة</button></div>`).join('')||'<div class="empty">لا توجد مواد محفوظة بعد. احفظ أي مادة من صفحة المناهج.</div>'}
+function searchAll(q){if(!q.trim())return;document.getElementById('subjectSearch').value=q;go('library');renderSubjects()}
+const questions=[{q:'ما ناتج 7 × 8؟',a:['54','56','64'],c:1},{q:'ما الكوكب المعروف بالكوكب الأحمر؟',a:['المريخ','الزهرة','زحل'],c:0},{q:'أيّ مما يلي مصدر للطاقة المتجددة؟',a:['الفحم','الرياح','النفط'],c:1}];
+function startQuiz(){document.getElementById('quizBody').innerHTML=questions.map((x,i)=>`<div class="quiz-q"><b>${i+1}. ${x.q}</b>${x.a.map((a,j)=>`<label class="choice"><input type="radio" name="q${i}" value="${j}">${a}</label>`).join('')}</div>`).join('')+'<button class="btn" onclick="gradeQuiz()">تصحيح الإجابات</button><div id="quizResult" class="result"></div>';go('quiz')}
+function gradeQuiz(){let score=0;questions.forEach((q,i)=>{let v=document.querySelector('input[name=q'+i+']:checked');if(v&&+v.value===q.c)score++});document.getElementById('quizResult').textContent=`نتيجتك: ${score} من ${questions.length} — ${score===3?'ممتاز!':score===2?'عمل جيد، واصل التدريب.':'راجع المعلومات وحاول مرة أخرى.'}`}
+function init(){renderGrades();renderSubjects()}
+init();
+</script></body></html>
